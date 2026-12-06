@@ -1,6 +1,6 @@
 import unittest
 
-from src.graph.api import artista_por_nome, construir_grafo
+from src.graph.api import artista_por_nome, construir_grafo, generos_em_comum
 from src.search.busca import carregar_dados
 
 
@@ -66,6 +66,19 @@ class TestArtistaPorNome(unittest.TestCase):
         self.assertIsNone(artista_por_nome(self.artistas, "xyz"))
         self.assertIsNone(artista_por_nome(self.artistas, "Que"))
         self.assertIsNone(artista_por_nome([], "Queen"))
+
+
+class TestGenerosEmComum(unittest.TestCase):
+    def test_normaliza_e_segue_ordem_do_primeiro(self):
+        a = {"id": "a", "nome": "A", "generos": ["Pop", "rock ", "samba", "rock"]}
+        b = {"id": "b", "nome": "B", "generos": ["ROCK", "pop", "funk"]}
+        self.assertEqual(generos_em_comum(a, b), ["pop", "rock"])
+        self.assertEqual(generos_em_comum(b, a), ["rock", "pop"])
+
+    def test_sem_generos_em_comum(self):
+        a = {"id": "a", "nome": "A", "generos": ["rock"]}
+        b = {"id": "b", "nome": "B", "generos": ["samba"]}
+        self.assertEqual(generos_em_comum(a, b), [])
 
 
 class TestDadosReais(unittest.TestCase):

@@ -34,6 +34,12 @@ def construir_grafo(artistas):
     return grafo
 
 
+def generos_em_comum(artista_a, artista_b):
+    """Gêneros normalizados em comum, na ordem em que aparecem em artista_a."""
+    generos_b = _generos_normalizados(artista_b)
+    return [g for g in _generos_normalizados(artista_a) if g in generos_b]
+
+
 def artista_por_nome(artistas, nome):
     alvo = nome.strip().lower()
     for artista in artistas:
