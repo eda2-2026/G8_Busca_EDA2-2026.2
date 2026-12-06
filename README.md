@@ -39,7 +39,7 @@ T3 (Árvores): _a definir após a gravação_
 │   ├── sort/          # Insertion Sort, Merge Sort e adaptador (T2)
 │   ├── servico.py     # busca + ranking + ordenação (T2)
 │   ├── tree/          # BST, AVL, Trie e registro dos índices (T3)
-│   └── graph/         # grafo de artistas (T4)
+│   └── graph/         # grafo de artistas por gênero em comum e BFS (T4)
 ├── benchmarks/        # scripts e resultados de comparação de desempenho (T1, T2 e T3)
 ├── tests/             # testes unitários (unittest)
 ├── main.py            # CLI do motor de busca
@@ -71,6 +71,32 @@ python main.py --termo ro --busca prefixo      # busca por prefixo (Trie)
 | `--algoritmo` | `insertion` ou `merge` | `merge` |
 | `--limite` | inteiro positivo (só limita a exibição, depois de ordenar) | `10` |
 | `--dados` | caminho do JSON | `data/processed/artistas.json` |
+
+### Grafo de artistas (CLI do T4)
+
+Dois artistas são vizinhos quando têm pelo menos um gênero em comum; o peso da aresta é o número de gêneros em comum. Os nomes não diferenciam maiúsculas.
+
+```bash
+python main.py --relacionados "3030"                      # vizinhos diretos
+python main.py --relacionados "3030" --profundidade 2 --limite 20
+python main.py --caminho "3030" "5LOVER"                  # menor caminho (BFS)
+```
+
+```
+$ python main.py --caminho "3030" "5LOVER"
+Caminho de 3030 até 5LOVER | Saltos: 2
+3030
+  -> L7NNON | Gêneros em comum: rap
+  -> 5LOVER | Gêneros em comum: trap
+```
+
+| Opção | Valores | Padrão |
+|---|---|---|
+| `--relacionados` | nome do artista; lista quem está a até N saltos, por distância, depois mais gêneros em comum, depois nome | — |
+| `--profundidade` | inteiro positivo (só com `--relacionados`) | `1` |
+| `--caminho` | dois nomes; mostra o menor caminho em saltos e os gêneros em comum em cada salto | — |
+
+`--termo`, `--relacionados` e `--caminho` são mutuamente exclusivos; `--busca` e `--algoritmo` valem só para `--termo`, e `--limite` vale também para `--relacionados`.
 
 ### Testes e benchmark do T2
 
@@ -173,6 +199,10 @@ Lista ordenada (T1) × BST × AVL × Trie, com as chaves reais (979) e sintétic
 | Varredura linear, 20.000 chaves | 1861 | 1596 | 1349 |
 
 **Conclusão:** a BST degenera exatamente como a teoria prevê. Com chaves em ordem, ela vira uma lista, e a busca fica cerca de 80 vezes mais lenta que na AVL. A AVL paga mais para construir, mas mantém a altura entre 10 e 17 em todos os casos. A Trie é a estrutura certa para busca por prefixo: com 2 ou 3 letras ela ganha da varredura (de 1,6 a 3,3 vezes nos dados reais, dezenas a centenas de vezes com 20.000 chaves). Com 1 letra, nos dados reais, ela perde, e usa cerca de 8 vezes mais nós que a AVL. A lista ordenada do T1 continua a mais rápida de construir (o `sorted` é feito em C); a vantagem das árvores está em inserir chaves sem reordenar tudo. A análise completa está em [`docs/relatorio_t3.md`](docs/relatorio_t3.md); o roteiro do vídeo está em [`docs/roteiro_video_t3.md`](docs/roteiro_video_t3.md).
+
+## 👥 Divisão de Tarefas (T4)
+
+*   **Pedro Araujo Lucena:** estrutura do grafo em lista de adjacência (`src/graph/grafo.py`), construção do grafo por índice invertido gênero → artistas (`src/graph/api.py`), BFS e caminho mais curto (`src/graph/bfs.py`), integração no serviço (`relacionados` e `caminho_entre` em `src/servico.py`) e na CLI (`--relacionados`, `--profundidade` e `--caminho` em `main.py`).
 
 ## Integrantes
 
