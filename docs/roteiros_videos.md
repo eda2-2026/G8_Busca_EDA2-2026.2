@@ -9,7 +9,7 @@ Três vídeos de **6 a 7 minutos** cada (no máximo 8). Cada bloco diz **quem fa
 - Abra no editor, em abas: o relatório da etapa (`docs/relatorio_tN.md`) e o resumo do benchmark (`benchmarks/resumo_tN.md`).
 - Os desenhos (lista sendo ordenada, árvore, grafo) podem ser feitos no papel, com a câmera do celular, ou num slide com caixas. Não precisam ser bonitos, só legíveis.
 - Gravem os dois juntos numa chamada (Meet, Discord) com gravação de tela, passando o compartilhamento de tela quando trocar quem fala. Se não der, cada um grava os seus blocos e depois vocês juntam na ordem.
-- Depois de publicar, coloquem o link de cada vídeo no README, na seção "Links dos vídeos de entrega".
+- Os vídeos estão nesta pasta do Drive, com o link também no README (seção "Links dos vídeos de entrega"): https://drive.google.com/drive/u/0/folders/1k91oLPzKV4xaQVdamxQyrzdrCeeUo4k3
 
 ---
 
@@ -88,6 +88,6 @@ Tabela para mostrar:
 
 ## Checklist depois de gravar
 
-- [ ] Subir os três vídeos (YouTube como "não listado" serve) e testar os links numa aba anônima.
-- [ ] Colocar os links no README, na seção "Links dos vídeos de entrega".
+- [x] Subir os três vídeos para a pasta do Drive: https://drive.google.com/drive/u/0/folders/1k91oLPzKV4xaQVdamxQyrzdrCeeUo4k3
+- [x] Colocar o link no README, na seção "Links dos vídeos de entrega".
 - [ ] Conferir que cada vídeo ficou entre 5 e 8 minutos e que os dois falam em todos.

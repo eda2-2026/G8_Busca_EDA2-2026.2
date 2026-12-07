@@ -17,11 +17,11 @@ Um sistema de busca e indexação de artistas/bandas, com dados coletados via AP
 
 T1 (Busca): https://youtu.be/cE65mJbQSSs
 
-T2 (Ordenação): _a definir após a gravação_
+T2 (Ordenação): https://drive.google.com/drive/u/0/folders/1k91oLPzKV4xaQVdamxQyrzdrCeeUo4k3
 
-T3 (Árvores): _a definir após a gravação_
+T3 (Árvores): https://drive.google.com/drive/u/0/folders/1k91oLPzKV4xaQVdamxQyrzdrCeeUo4k3
 
-T4 (Grafos): _a definir após a gravação_
+T4 (Grafos): https://drive.google.com/drive/u/0/folders/1k91oLPzKV4xaQVdamxQyrzdrCeeUo4k3
 
 ## Fonte de dados
 
