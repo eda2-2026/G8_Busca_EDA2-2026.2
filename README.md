@@ -21,6 +21,8 @@ T2 (Ordenação): _a definir após a gravação_
 
 T3 (Árvores): _a definir após a gravação_
 
+T4 (Grafos): _a definir após a gravação_
+
 ## Fonte de dados
 
 - **MusicBrainz API** — dados principais: nome, país, ano de formação, gêneros
@@ -39,8 +41,8 @@ T3 (Árvores): _a definir após a gravação_
 │   ├── sort/          # Insertion Sort, Merge Sort e adaptador (T2)
 │   ├── servico.py     # busca + ranking + ordenação (T2)
 │   ├── tree/          # BST, AVL, Trie e registro dos índices (T3)
-│   └── graph/         # grafo de artistas por gênero em comum e BFS (T4)
-├── benchmarks/        # scripts e resultados de comparação de desempenho (T1, T2 e T3)
+│   └── graph/         # grafo de artistas por gênero em comum, BFS e DFS (T4)
+├── benchmarks/        # scripts e resultados de comparação de desempenho (T1 a T4)
 ├── tests/             # testes unitários (unittest)
 ├── main.py            # CLI do motor de busca
 └── docs/              # relatórios e decisões de cada entrega
@@ -118,6 +120,16 @@ python -m benchmarks.benchmark_arvores --repeticoes 2 --tamanhos-sinteticos 1000
 
 # coleta final (regera benchmarks/*_t3.*)
 python -m benchmarks.benchmark_arvores --dados data/processed/artistas.json --repeticoes 10 --tamanhos-sinteticos 1000 5000 20000 --consultas 200 --semente 42 --saida benchmarks/resultados_t3.csv
+```
+
+### Benchmark do T4
+
+```bash
+# ensaio rápido (grava fora do repositório)
+python -m benchmarks.benchmark_grafo --repeticoes 2 --tamanhos-sinteticos 1000 --saida /tmp/ensaio_t4.csv
+
+# coleta final (regera benchmarks/*_t4.*)
+python -m benchmarks.benchmark_grafo --dados data/processed/artistas.json --repeticoes 10 --tamanhos-sinteticos 1000 2000 --semente 42 --saida benchmarks/resultados_t4.csv
 ```
 
 ## 👥 Divisão de Tarefas (T1)
@@ -203,6 +215,30 @@ Lista ordenada (T1) × BST × AVL × Trie, com as chaves reais (979) e sintétic
 ## 👥 Divisão de Tarefas (T4)
 
 *   **Pedro Araujo Lucena:** estrutura do grafo em lista de adjacência (`src/graph/grafo.py`), construção do grafo por índice invertido gênero → artistas (`src/graph/api.py`), BFS e caminho mais curto (`src/graph/bfs.py`), integração no serviço (`relacionados` e `caminho_entre` em `src/servico.py`) e na CLI (`--relacionados`, `--profundidade` e `--caminho` em `main.py`).
+*   **Felipe Matheus Ribeiro Lopes:** DFS iterativa e componentes conexos (`src/graph/dfs.py`), testes de contrato com os dados reais (`tests/test_grafo_contrato.py`), benchmark reproduzível (`benchmarks/benchmark_grafo.py`), coleta dos resultados, relatório e roteiros dos vídeos.
+
+## 🕸️ Grafo de artistas (T4)
+
+Cada artista é um vértice; dois artistas são vizinhos quando têm pelo menos um gênero em comum, e o peso da aresta é o número de gêneros em comum. O grafo fica em **lista de adjacência** e é construído por um **índice invertido** gênero → artistas, sem comparar todos os pares.
+
+| Algoritmo | Custo | Para quê |
+|---|---|---|
+| **BFS** | O(V + E) | Artistas relacionados a até N saltos (`--relacionados`) e caminho com menos saltos (`--caminho`) |
+| **DFS** (iterativa) | O(V + E) | Componentes conexos: os "nichos" que não se ligam ao resto |
+
+O grafo real tem 553 vértices, 15.358 arestas e 9 componentes. O maior componente tem 540 artistas, e dentro dele dois artistas quaisquer estão a no máximo 5 saltos (2,3 em média). Os 13 artistas de fora têm gêneros que só eles usam, como `samba pagode`, que não se liga a `samba`.
+
+## 📊 Resultados do Benchmark (T4)
+
+Construção ingênua (todos os pares) × índice invertido, e BFS × DFS, nos dados reais e em grafos sintéticos de 1000 e 2000 artistas: **concentrado** (poucos gêneros muito populares, grafo denso) e **disperso** (muitos gêneros, grafo esparso). Cada caso tem 1 aquecimento descartado e 10 repetições (medianas abaixo). Dados completos em `benchmarks/resultados_t4.csv` e `benchmarks/resumo_t4.md`.
+
+| Caso | Arestas | Construção: pares (ms) | Construção: índice (ms) | BFS (µs/origem) | DFS (µs/origem) |
+|---|---:|---:|---:|---:|---:|
+| real, 553 | 15.358 | 27.5 | 7.6 | 1048 | 1770 |
+| disperso, 2000 | 9.148 | 523.3 | 15.6 | 2488 | 3360 |
+| concentrado, 2000 | 604.954 | 987.6 | 525.2 | 49.820 | 97.370 |
+
+**Conclusão:** o índice invertido só examina os pares que viram aresta. Por isso ele é 33 vezes mais rápido no grafo esparso, 3,6 vezes nos dados reais e menos de 2 vezes no grafo denso, onde quase todo par vira aresta. BFS e DFS são O(V + E), e o tempo acompanha o número de arestas, não o de vértices. A BFS foi de 1,4 a 2 vezes mais rápida, porque marca o vértice ao enfileirar, enquanto a DFS, para manter a ordem da versão recursiva, pode empilhar o mesmo vértice várias vezes. A análise completa está em [`docs/relatorio_t4.md`](docs/relatorio_t4.md); os roteiros dos vídeos estão em [`docs/roteiros_videos.md`](docs/roteiros_videos.md).
 
 ## Integrantes
 
