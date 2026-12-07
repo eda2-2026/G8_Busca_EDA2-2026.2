@@ -1,0 +1,37 @@
+{
+  "python": "3.14.6 (main, Jun 11 2026, 00:00:00) [GCC 15.2.1 20260123 (Red Hat 15.2.1-7)]",
+  "implementacao": "CPython",
+  "sistema": "Linux-6.19.14-200.fc43.x86_64-x86_64-with-glibc2.42",
+  "processador": "AMD Ryzen 5 5500U with Radeon Graphics",
+  "git_revisao": "c24d312e9b45097f6875ce90ef68e394f3aee408",
+  "git_arvore": "limpa",
+  "dataset": "data/processed/artistas.json",
+  "dataset_sha256": "3af823fd32faf392d7cda1771937c829bb0de3e98179266ce0beaa4679f89825",
+  "comando": "python -m benchmarks.benchmark_grafo --dados data/processed/artistas.json --repeticoes 10 --tamanhos-sinteticos 1000 2000 --semente 42 --saida benchmarks/resultados_t4.csv",
+  "configuracao": {
+    "dados": "data/processed/artistas.json",
+    "repeticoes": 10,
+    "tamanhos_sinteticos": [
+      1000,
+      2000
+    ],
+    "semente": 42,
+    "saida": "benchmarks/resultados_t4.csv",
+    "construcoes": [
+      "pares",
+      "indice_invertido"
+    ],
+    "percursos": [
+      "bfs",
+      "dfs"
+    ],
+    "origens_por_caso": 20,
+    "generos_por_artista": [
+      1,
+      5
+    ],
+    "limite_pares": 5000
+  },
+  "observacoes": [],
+  "data_execucao": "2026-12-07T17:13:16+00:00"
+}
