@@ -11,19 +11,19 @@ from src.tree.api import INDICES
 RAIZ = Path(__file__).resolve().parents[1]
 
 
-class TestCLI(unittest.TestCase):
+class BaseCLI(unittest.TestCase):
+    artistas = [
+        {"id": "a", "nome": "Queen", "generos": ["rock"]},
+        {"id": "b", "nome": "Rock", "generos": ["rock"]},
+    ]
+
     def setUp(self):
         self.pasta = tempfile.TemporaryDirectory()
         self.addCleanup(self.pasta.cleanup)
 
         self.dados = Path(self.pasta.name) / "artistas.json"
-        artistas = [
-            {"id": "a", "nome": "Queen", "generos": ["rock"]},
-            {"id": "b", "nome": "Rock", "generos": ["rock"]},
-        ]
-
         self.dados.write_text(
-            json.dumps(artistas),
+            json.dumps(self.artistas),
             encoding="utf-8",
         )
 
@@ -42,6 +42,8 @@ class TestCLI(unittest.TestCase):
             encoding="utf-8",
         )
 
+
+class TestCLI(BaseCLI):
     def test_ordena_antes_de_aplicar_limite(self):
         for busca in ("sequencial", "binaria"):
             with self.subTest(busca=busca):
@@ -167,6 +169,96 @@ class TestCLI(unittest.TestCase):
                 resultado = self.executar("--termo", termo, "--busca", busca)
                 self.assertEqual(resultado.returncode, 0, resultado.stderr)
                 self.assertIn(f"Busca: {busca} |", resultado.stdout)
+
+
+class TestCLIGrafo(BaseCLI):
+    artistas = [
+        {"id": "a", "nome": "Queen", "generos": ["rock", "hard rock"]},
+        {"id": "b", "nome": "AC/DC", "generos": ["Hard Rock", "rock"]},
+        {"id": "c", "nome": "Beatles", "generos": ["rock", "pop"]},
+        {"id": "d", "nome": "Anitta", "generos": ["pop", "funk"]},
+        {"id": "e", "nome": "Cartola", "generos": ["samba"]},
+    ]
+
+    def linhas(self, *argumentos):
+        resultado = self.executar(*argumentos)
+        self.assertEqual(resultado.returncode, 0, resultado.stderr)
+        return resultado.stdout.splitlines()
+
+    def test_relacionados_mostra_generos_em_comum(self):
+        linhas = self.linhas("--relacionados", "queen")
+        self.assertEqual(linhas[0], "Relacionados a Queen | Profundidade: 1")
+        self.assertEqual(linhas[1], "Total encontrado: 2")
+        self.assertEqual(
+            linhas[2],
+            "1. AC/DC | Distância: 1 | Gêneros em comum: rock, hard rock",
+        )
+        self.assertEqual(
+            linhas[3], "2. Beatles | Distância: 1 | Gêneros em comum: rock"
+        )
+        self.assertEqual(len(linhas), 4)
+
+    def test_relacionados_com_profundidade_e_limite(self):
+        linhas = self.linhas("--relacionados", "Queen", "--profundidade", "2")
+        self.assertEqual(linhas[1], "Total encontrado: 3")
+        self.assertEqual(
+            linhas[4], "3. Anitta | Distância: 2 | Gêneros: pop, funk"
+        )
+
+        linhas = self.linhas(
+            "--relacionados", "Queen", "--profundidade", "2", "--limite", "1"
+        )
+        self.assertEqual(linhas[1], "Total encontrado: 3")
+        self.assertEqual(len(linhas), 3)
+
+    def test_relacionados_de_artista_isolado(self):
+        linhas = self.linhas("--relacionados", "Cartola")
+        self.assertIn("Nenhum artista relacionado.", linhas)
+
+    def test_caminho_mostra_generos_em_cada_salto(self):
+        linhas = self.linhas("--caminho", "QUEEN", "anitta")
+        self.assertEqual(linhas, [
+            "Caminho de Queen até Anitta | Saltos: 2",
+            "Queen",
+            "  -> Beatles | Gêneros em comum: rock",
+            "  -> Anitta | Gêneros em comum: pop",
+        ])
+
+    def test_caminho_para_si_mesmo(self):
+        linhas = self.linhas("--caminho", "Queen", "Queen")
+        self.assertEqual(linhas, ["Caminho de Queen até Queen | Saltos: 0", "Queen"])
+
+    def test_caminho_inalcancavel(self):
+        linhas = self.linhas("--caminho", "Queen", "Cartola")
+        self.assertEqual(linhas, ["Nenhum caminho entre Queen e Cartola."])
+
+    def test_nome_inexistente_sai_com_erro_limpo(self):
+        for argumentos in (
+            ("--relacionados", "Inexistente"),
+            ("--caminho", "Queen", "Inexistente"),
+        ):
+            with self.subTest(argumentos=argumentos):
+                resultado = self.executar(*argumentos)
+                self.assertNotEqual(resultado.returncode, 0)
+                self.assertIn("não encontrado", resultado.stderr)
+                self.assertNotIn("Traceback", resultado.stderr)
+
+    def test_rejeita_combinacoes_invalidas(self):
+        for argumentos in (
+            ("--termo", "rock", "--relacionados", "Queen"),
+            ("--relacionados", "Queen", "--caminho", "Queen", "Anitta"),
+            ("--caminho", "Queen"),
+            ("--profundidade", "2"),
+            ("--caminho", "Queen", "Anitta", "--profundidade", "2"),
+            ("--relacionados", "Queen", "--profundidade", "0"),
+            ("--relacionados", "Queen", "--profundidade", "abc"),
+            ("--relacionados", "Queen", "--busca", "avl"),
+            ("--caminho", "Queen", "Anitta", "--algoritmo", "insertion"),
+        ):
+            with self.subTest(argumentos=argumentos):
+                resultado = self.executar(*argumentos)
+                self.assertNotEqual(resultado.returncode, 0)
+                self.assertNotIn("Traceback", resultado.stderr)
 
 
 if __name__ == "__main__":
