@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides de apoio dos vídeos</title>
+<meta name="claude:search" content="Slides de apoio para três vídeos de um projeto de estruturas de dados (ordenação, árvores e grafos), feitos para ocupar metade da tela ao lado de um terminal. Um slide por vez, com figuras, tabelas de resultados de benchmark e os comandos das demonstrações, passados pelo teclado ou por cliques. Lembra uma apresentação de slides em formato retrato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE classroom talk, calm and legible on a screen recording
+   IDEA a half-screen slide panel beside a terminal: one idea per slide, the figure as the slide
+   PICTURE the figures of each block, full width; results as big numbers over clean tables
+   COLOUR fixed light: white, near-black, Pedro cobalt, Felipe vermilion (same as the figures)
+   TYPE Archivo 800 for titles and big numbers + Noto Sans for text (same face as the figures)
+   LAYOUT portrait-first column: header chips, title, body, footer progress; scales with the window */
+:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#5d6066;--line:#e1e3e7;--soft:#f1f2f4;--p:#2552d0;--f:#d9431a;--pt:#e6edff;--ft:#ffeee6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+html{font-size:clamp(13px,min(2.3vw,2vh),30px)}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;line-height:1.45;overflow:hidden}
+.deck{height:100%;display:flex;flex-direction:column;padding:2.2rem 2.4rem 1.2rem}
+.top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;min-height:2rem}
+.tag{font:700 .8rem/1 "Noto Sans",sans-serif;color:var(--mute)}
+.chip{font:700 .8rem/1 "Noto Sans",sans-serif;padding:.4rem .75rem;border-radius:1rem}
+.chip.P{background:var(--pt);color:var(--p)}
+.chip.F{background:var(--ft);color:var(--f)}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding:1rem 0;overflow:hidden}
+h1{font:800 2.5rem/1.05 Archivo,"Noto Sans",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.cover h1{font-size:3.6rem}
+.lead{font-size:1.25rem;color:var(--mute);margin:0;text-wrap:pretty}
+.fig{display:block;width:100%;max-height:62vh;object-fit:contain;border-radius:.6rem;border:1px solid var(--line)}
+ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:.7rem}
+ul.pts li{font-size:1.3rem;padding-left:1.4rem;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:50%;background:var(--ink)}
+.P ul.pts li::before{background:var(--p)}
+.F ul.pts li::before{background:var(--f)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.card{background:var(--soft);border-radius:.8rem;padding:1.1rem 1.2rem}
+.card b{display:block;font:800 1.5rem/1.15 Archivo,sans-serif;margin-bottom:.4rem}
+.card p{margin:0;font-size:1.1rem;color:var(--mute)}
+.card.hl{background:var(--ink);color:var(--bg)}
+.card.hl p{color:#d6d7da}
+.term{background:#15171a;color:#e8e8e6;border-radius:.8rem;padding:1.1rem 1.2rem;font:1.05rem/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.term div::before{content:"$ ";color:#7fd18b}
+.term div+div{margin-top:.5rem}
+.olha{font:700 1rem/1 "Noto Sans",sans-serif;color:var(--mute);margin:0 0 -.6rem}
+.big{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.big strong{font:800 5.5rem/1 Archivo,sans-serif;letter-spacing:-.03em}
+.P .big strong{color:var(--p)}
+.F .big strong{color:var(--f)}
+.big span{font-size:1.3rem;color:var(--mute);max-width:22rem}
+table{border-collapse:collapse;width:100%;font-size:1.05rem}
+th,td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:.9rem;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hl td{font-weight:700}
+.tw{overflow-x:auto}
+.who{display:flex;gap:1rem;flex-wrap:wrap}
+.who div{flex:1 1 12rem;border-top:.35rem solid;padding-top:.6rem}
+.who .P{border-color:var(--p)}
+.who .F{border-color:var(--f)}
+.who b{font:800 1.3rem Archivo,sans-serif;display:block}
+.who span{font-size:1.05rem;color:var(--mute)}
+.foot{display:flex;align-items:center;gap:.8rem}
+.bar{flex:1;height:.3rem;background:var(--line);border-radius:.2rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.num{font:600 .8rem/1 "Noto Sans",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav{width:2.6rem;height:2.6rem;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1.1rem "Noto Sans",sans-serif;cursor:pointer;opacity:.55}
+.nav:hover{opacity:1}
+.menu-b{margin-left:auto;opacity:.35}
+button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.menu{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:1rem;z-index:9}
+.menu.on{display:flex}
+.menu-c{background:var(--bg);border-radius:1rem;padding:1.4rem;width:min(26rem,100%);display:grid;gap:.6rem}
+.menu-c h2{font:800 1.4rem Archivo,sans-serif;margin:0 0 .3rem}
+.menu-c button{min-height:48px;font:700 1.05rem "Noto Sans",sans-serif;border-radius:.6rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left;padding:0 1rem}
+.menu-c p{margin:.4rem 0 0;font-size:.9rem;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.slide{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}}
+@media(max-width:520px){.deck{padding:1.2rem 1rem .8rem}h1{font-size:2rem}.cover h1{font-size:2.6rem}.big strong{font-size:4rem}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+<div class="top" id="top"></div>
+<section class="slide" id="slide" aria-live="polite"></section>
+<div class="foot">
+<button class="nav" id="prev" type="button" aria-label="Slide anterior">‹</button>
+<div class="bar"><i id="prog"></i></div>
+<span class="num" id="num"></span>
+<button class="nav" id="next" type="button" aria-label="Próximo slide">›</button>
+<button class="nav menu-b" id="menuB" type="button" aria-label="Escolher vídeo">≡</button>
+</div>
+</div>
+<div class="menu" id="menu" role="dialog" aria-label="Escolher vídeo">
+<div class="menu-c">
+<h2>Escolher vídeo</h2>
+<button type="button" data-v="t2">T2 · Ordenação</button>
+<button type="button" data-v="t3">T3 · Árvores</button>
+<button type="button" data-v="t4">T4 · Grafos</button>
+<p>Teclas: → ou espaço avança, ← volta, 2/3/4 trocam de vídeo, F tela cheia.</p>
+</div>
+</div>
+<script>
+{
+const NOME={P:"Pedro",F:"Felipe"};
+const V={
+t2:{nome:"T2 · Ordenação",s:[
+{k:"cover",w:"P",t:"Ordenação",l:"Ranking por relevância com Insertion Sort e Merge Sort",x:"Motor de Busca Musical · EDA2 2026-2"},
+{k:"cols",w:"P",t:"Do T1 ao T2",c:[["T1: quais artistas?","Busca sequencial × binária sobre 553 artistas do MusicBrainz"],["T2: em que ordem?","Score de relevância + dois algoritmos de ordenação implementados por nós",1]]},
+{k:"img",w:"P",t:"Ranking por relevância",i:"t2_ranking",l:"Seis scores possíveis: empate é a regra"},
+{k:"img",w:"P",t:"Insertion Sort",i:"t2_insertion",p:["Melhor caso O(n): lista já ordenada ou tudo empatado","Médio e pior caso O(n²)"]},
+{k:"img",w:"F",t:"Merge Sort",i:"t2_merge",p:["O(n log n) em qualquer caso","O(n) de memória extra"]},
+{k:"demo",w:"P",t:"Demonstração",cmd:["python main.py --termo rock --algoritmo insertion --limite 5","python main.py --termo rock --algoritmo merge --limite 5","python main.py --termo samba --limite 3"],p:["Mesmos 35 artistas, na mesma ordem, inclusive nos empates","samba: Os Originais do Samba (70) na frente dos 50 com 40"]},
+{k:"pts",w:"F",t:"Como medimos",p:["Os dois algoritmos recebem a mesma lista","O cronômetro mede só a ordenação","1 aquecimento + 10 repetições, com mediana","Dados reais e sintéticos (100, 500 e 2000 itens), em 5 ordens iniciais","1000 medições"]},
+{k:"big",w:"F",t:"Resultados",n:"21×",nl:"Merge mais rápido com 2000 itens variados",tb:{h:["Origem","n","Insertion (ms)","Merge (ms)"],r:[["consulta real","35","0.010","0.059"],["catálogo real","553","0.61","0.66"],["sintético","500","4.46","0.80"],["sintético","2000","84.2","3.96",1]]},l:"Nos dados reais, pequenos e empatados, o Insertion ganhou"},
+{k:"end",w:"F",t:"Conclusão",p:["Não há vencedor absoluto: nas consultas reais, a diferença é de centésimos de ms","O Merge garante O(n log n) se o catálogo crescer","O Insertion brilha em listas pequenas, ordenadas ou empatadas"],d:[["P","Pedro","Ranking, Insertion Sort, serviço e CLI"],["F","Felipe","Merge Sort, testes cruzados, benchmark e análise"]],x:"Próximo: o índice da busca vira árvore"}
+]},
+t3:{nome:"T3 · Árvores",s:[
+{k:"cover",w:"P",t:"Árvores",l:"O índice da busca em BST, AVL e Trie",x:"Motor de Busca Musical · EDA2 2026-2"},
+{k:"cols",w:"P",t:"Do T1 ao T3",c:[["Índice do T1","Lista ordenada de 979 chaves (nome + gêneros) com busca binária"],["Dois limites","Inserir exige reordenar · só acha a chave inteira"],["T3","BST, AVL e Trie no lugar da lista; ranking e ordenação continuam",1]]},
+{k:"img",w:"P",t:"BST",i:"t3_bst",p:["O nosso JSON já vem ordenado por nome","BST iterativa: a recursão estouraria o limite de 1000 do Python"]},
+{k:"img",w:"P",t:"AVL",i:"t3_avl",p:["Altura garantida perto de log₂(n)","As mesmas 979 chaves em ordem: altura 10"]},
+{k:"img",w:"F",t:"Trie",i:"t3_trie",p:["Busca exata em O(m), sem depender de n","Busca por prefixo: algo que a busca binária não fazia"]},
+{k:"demo",w:"P",t:"Demonstração",cmd:["python main.py --termo rock --busca binaria --limite 3","python main.py --termo rock --busca avl --limite 3","python main.py --termo ro --busca prefixo --limite 3"],p:["Binária e AVL: mesmos 35 artistas, mesma ordem","Prefixo ro: 56 artistas","Limitação: o ranking do T2 não pontua prefixos"]},
+{k:"pts",w:"F",t:"Como medimos",p:["As 4 estruturas recebem as mesmas chaves e consultas","Chaves reais (979) e sintéticas (1000, 5000 e 20.000)","Inseridas em ordem aleatória, ordenada e quase ordenada","Validação antes de medir; mediana de 10 repetições","1674 medições"]},
+{k:"big",w:"F",t:"Altura e busca exata",n:"~80×",nl:"BST mais lenta que a AVL com chaves em ordem",tb:{h:["Caso","Alt. BST","Alt. AVL","BST (µs)","AVL (µs)"],r:[["reais, ordem do JSON","39","12","0.86","0.64"],["reais, ordenadas","979","10","24.0","0.78"],["5000 sintéticas, ordenadas","5000","13","116.0","1.43",1]]}},
+{k:"big",w:"F",t:"Busca por prefixo",n:"6 µs",nl:"Trie com 3 letras e 20.000 chaves, contra 1349 µs da varredura",tb:{h:["Prefixo (µs)","1 letra","2 letras","3 letras"],r:[["Trie, reais","120.5","19.0","8.9"],["Varredura, reais","47.2","30.6","29.2"],["Trie, 20.000","1119","48.3","6.0",1],["Varredura, 20.000","1861","1596","1349"]]},l:"Com 1 letra, nos dados reais, a Trie perde: uma letra pega boa parte do índice"},
+{k:"end",w:"F",t:"Conclusão",p:["A BST sozinha não serve para dados que chegam ordenados","A AVL garante a altura; a Trie é a estrutura certa para prefixo","A lista do T1 ainda é a mais rápida de construir (sorted em C)"],d:[["P","Pedro","BST, AVL, serviço e CLI"],["F","Felipe","Trie, testes cruzados, benchmark e análise"]],x:"Próximo: as chaves de gênero viram arestas de um grafo"}
+]},
+t4:{nome:"T4 · Grafos",s:[
+{k:"cover",w:"P",t:"Grafos",l:"Artistas ligados por gênero em comum",x:"Motor de Busca Musical · EDA2 2026-2"},
+{k:"cols",w:"P",t:"Do T3 ao T4",c:[["Até o T3","Quais artistas combinam com este termo?"],["No T4","Quem se parece com este artista? Como ir de um artista a outro?",1]]},
+{k:"img",w:"P",t:"O grafo",i:"t4_grafo",p:["Lista de adjacência: 15 mil arestas, em vez de uma matriz de 306 mil células","Índice invertido: só compara quem divide um gênero"]},
+{k:"demo",w:"P",t:"BFS na prática",cmd:["python main.py --relacionados \"Astrud Gilberto\" --limite 5","python main.py --caminho \"Bungle\" \"Bicho de Pé\""],p:["Relacionados: mais gêneros em comum primeiro (Tom Jobim: 6)","Caminho: o menor número de saltos"]},
+{k:"img",w:"P",t:"Caminho mínimo",i:"t4_caminho",l:"Do drum and bass ao forró universitário em 5 saltos"},
+{k:"img",w:"F",t:"DFS e componentes",i:"t4_componentes",cmd:["python main.py --relacionados \"Dudu Nobre\""],l:"samba pagode não se liga a samba: o limite de ligar por gênero exato"},
+{k:"pts",w:"F",t:"Como medimos",p:["Construção: todos os pares × índice invertido","Percurso: BFS × DFS, a partir de 20 origens","Reais (553) e sintéticos de 1000 e 2000 artistas: concentrado (denso) e disperso (esparso)","Validação: as duas construções geram as mesmas arestas","1 aquecimento + 10 repetições, com mediana · 290 medições"]},
+{k:"big",w:"F",t:"Construção do grafo",n:"33×",nl:"Índice invertido mais rápido no grafo esparso",tb:{h:["Caso","Arestas","Pares (ms)","Índice (ms)"],r:[["real, 553","15.358","27.5","7.6"],["disperso, 2000","9.148","523.3","15.6",1],["concentrado, 2000","604.954","987.6","525.2"]]},l:"No denso, quase todo par vira aresta: ganho menor que 2×"},
+{k:"big",w:"F",t:"BFS × DFS",n:"1,4–2×",nl:"BFS mais rápida, mesmo as duas sendo O(V + E)",tb:{h:["Caso","BFS (µs)","DFS (µs)"],r:[["real, 553","1048","1770"],["disperso, 2000","2488","3360"],["concentrado, 2000","49.820","97.370",1]]},l:"A DFS marca ao desempilhar (para manter a ordem da recursiva) e empilha vértices repetidos"},
+{k:"end",w:"F",t:"Mundo pequeno",p:["No componente principal: no máximo 5 saltos, 2,3 em média","Hubs: Astrud Gilberto tem 197 vizinhos","Limitações: o peso ignora a popularidade do gênero; o caminho conta saltos, não afinidade"],d:[["P","Pedro","Grafo, índice invertido, BFS, serviço e CLI"],["F","Felipe","DFS, componentes, testes de contrato, benchmark e análise"]],x:"Busca, ordenação, árvores e grafos sobre a mesma base"}
+]}
+};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ul=p=>p&&p.length?`<ul class="pts">${p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const lead=l=>l?`<p class="lead">${esc(l)}</p>`:"";
+const term=c=>c?`<div class="term">${c.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`:"";
+const tab=tb=>{if(!tb)return"";const num=i=>i>0;return `<div class="tw"><table><thead><tr>${tb.h.map((h,i)=>`<th class="${num(i)?"n":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${tb.r.map(r=>`<tr class="${r[tb.h.length]?"hl":""}">${tb.h.map((_,i)=>`<td class="${num(i)?"n":""}">${esc(r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`};
+const R={
+cover:s=>`<h1>${esc(s.t)}</h1>${lead(s.l)}<div class="who"><div class="P"><b>Pedro Araujo Lucena</b></div><div class="F"><b>Felipe Matheus Ribeiro Lopes</b></div></div><p class="lead">${esc(s.x)}</p>`,
+cols:s=>`<h1>${esc(s.t)}</h1><div class="cols">${s.c.map(c=>`<div class="card${c[2]?" hl":""}"><b>${esc(c[0])}</b><p>${esc(c[1])}</p></div>`).join("")}</div>`,
+img:s=>`<img class="fig" src="figuras/${s.i}.png" alt="${esc(s.t)}">${term(s.cmd)}${lead(s.l)}${ul(s.p)}`,
+demo:s=>`<h1>${esc(s.t)}</h1><p class="olha">No terminal</p>${term(s.cmd)}<p class="olha">O que observar</p>${ul(s.p)}`,
+pts:s=>`<h1>${esc(s.t)}</h1>${ul(s.p)}`,
+big:s=>`<h1>${esc(s.t)}</h1><div class="big"><strong>${esc(s.n)}</strong><span>${esc(s.nl)}</span></div>${tab(s.tb)}${lead(s.l)}`,
+end:s=>`<h1>${esc(s.t)}</h1>${ul(s.p)}<div class="who">${s.d.map(d=>`<div class="${d[0]}"><b>${esc(d[1])}</b><span>${esc(d[2])}</span></div>`).join("")}</div>${lead(s.x)}`
+};
+let video="t2",i=0;
+const el=id=>document.getElementById(id);
+function show(){
+const v=V[video],s=v.s[i];
+el("top").innerHTML=`<span class="tag">${esc(v.nome)}</span><span class="chip ${s.w}">${NOME[s.w]}</span>`;
+const sl=el("slide");sl.className="slide "+s.w+(s.k==="cover"?" cover":"");
+sl.innerHTML=R[s.k](s);
+el("num").textContent=`${i+1} / ${v.s.length}`;
+el("prog").style.width=((i+1)/v.s.length*100)+"%";
+const h="#"+video+"-"+(i+1);if(location.hash!==h)history.replaceState(null,"",h);
+}
+function ir(d){const n=V[video].s.length;i=Math.max(0,Math.min(n-1,i+d));show()}
+function abrir(v){video=v;i=0;el("menu").classList.remove("on");show()}
+function lerHash(){const m=location.hash.match(/^#(t[234])(?:-(\d+))?$/);if(m){video=m[1];i=Math.max(0,Math.min(V[video].s.length-1,(+m[2]||1)-1))}show()}
+el("prev").addEventListener("click",()=>ir(-1));
+el("next").addEventListener("click",()=>ir(1));
+el("menuB").addEventListener("click",()=>el("menu").classList.add("on"));
+el("menu").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)abrir(b.dataset.v);else if(e.target===el("menu"))el("menu").classList.remove("on")});
+el("slide").addEventListener("click",()=>ir(1));
+document.addEventListener("keydown",e=>{
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+const k=e.key;
+if(k==="ArrowRight"||k===" "||k==="PageDown"||k==="Enter"){e.preventDefault();ir(1)}
+else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();ir(-1)}
+else if(k==="Home"){i=0;show()}
+else if(k==="End"){i=V[video].s.length-1;show()}
+else if(k==="2"||k==="3"||k==="4")abrir("t"+k);
+else if(k==="Escape")el("menu").classList.remove("on");
+else if(k==="m"||k==="M")el("menu").classList.toggle("on");
+else if(k==="f"||k==="F"){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(x){}}
+});
+window.addEventListener("hashchange",lerHash);
+lerHash();
+}
+</script>
+</body>
+</html>
